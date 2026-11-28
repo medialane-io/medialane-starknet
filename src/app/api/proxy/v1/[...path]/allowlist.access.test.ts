@@ -11,7 +11,7 @@ const VISITOR_CALLS: Array<[string, string]> = [
   ["GET", "coins"], ["GET", `coins/${A}`], ["GET", `coins/${A}/guarantees`], ["GET", "coins/prices"],
   ["GET", "drops"], ["GET", `drops/${A}`], ["GET", `drops/${A}/state`], ["GET", `pop/${A}/claim-info`], ["GET", `ipnft/${A}/1`],
   ["GET", "rewards/config"], ["GET", "stats"], ["GET", "prices"], ["GET", "sponsorship/offers"],
-  ["POST", "auth/siws/nonce"], ["POST", "auth/siws/verify"], ["POST", "users/register"],
+  ["POST", "auth/siws/nonce"], ["POST", "auth/siws/verify"],
 ];
 
 test("every call a visitor's page makes is public", () => {

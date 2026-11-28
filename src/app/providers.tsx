@@ -20,7 +20,6 @@ import { NavThemeToggle } from "@medialane/ui/nav-theme-toggle";
 import { NavConnectButton } from "@/components/nav-connect-button";
 import { SWRConfig } from "swr";
 import { StarknetProvider } from "@/components/starknet-provider";
-import { UserRegistration } from "@/components/shared/user-registration";
 import { WalletSessionSync } from "@/components/wallet-session-sync";
 import { useDisconnectWallet, useWallet } from "@/hooks/use-wallet";
 
@@ -122,7 +121,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <StarknetProvider>
             <WalletSessionSync>
               <AppAdapter>
-                <UserRegistration />
                 {isStandalone ? children : <Shell>{children}</Shell>}
               </AppAdapter>
             </WalletSessionSync>
