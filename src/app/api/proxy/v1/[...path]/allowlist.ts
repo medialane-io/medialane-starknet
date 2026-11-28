@@ -70,7 +70,6 @@ export const ALLOW: Record<string, RegExp[]> = {
     /^coins\/sync$/,
     /^collection-slug-claims$/,
     /^remix-offers(\/(auto|self\/confirm|[^/]+\/(confirm|reject|extend)))?$/,
-    /^users\/register$/,
     /^username-claims$/,
     /^metadata\/(upload|upload-file|upload-directory)$/,
     /^tx\/sync$/,

@@ -112,3 +112,7 @@ test("one owner's balance of a token is readable", () => {
   expect(isPathAllowed("GET", "tokens/0xabc/1/balances/0xdef")).toBe(true);
   expect(isPathAllowed("GET", "tokens/0xabc/1/balances")).toBe(false);
 });
+
+test("POST /v1/users/register is not forwarded", () => {
+  expect(isPathAllowed("POST", "users/register")).toBe(false);
+});
