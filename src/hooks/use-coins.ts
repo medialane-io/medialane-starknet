@@ -11,8 +11,7 @@ export function useCoins(opts: { service?: string; sort?: string; page?: number;
 
   const { data, error, isLoading, mutate } = useSWR<ApiResponse<ApiCoin[]>>(
     key,
-    () => getMedialaneClient().api.coins.list({ page, limit, service, sort }),
-    { revalidateOnFocus: false }
+    () => getMedialaneClient().api.coins.list({ page, limit, service, sort })
   );
 
   return { coins: data?.data ?? [], meta: data?.meta, isLoading, error, mutate };
@@ -23,8 +22,7 @@ export function useCoin(contract: string | null) {
 
   const { data, error, isLoading, mutate } = useSWR(
     contract ? `coin-${contract}` : null,
-    () => client.api.coins.get(contract!),
-    { revalidateOnFocus: false }
+    () => client.api.coins.get(contract!)
   );
 
   return { coin: data ?? null, isLoading, error, mutate };
@@ -33,8 +31,7 @@ export function useCoin(contract: string | null) {
 export function useCoinsByCreator(address: string | null) {
   const { data, error, isLoading, mutate } = useSWR<ApiResponse<ApiCoin[]>>(
     address ? `coins-by-creator-${address}` : null,
-    () => getMedialaneClient().api.coins.list({ creator: address!, limit: 100 }),
-    { revalidateOnFocus: false }
+    () => getMedialaneClient().api.coins.list({ creator: address!, limit: 100 })
   );
   return { coins: data?.data ?? [], isLoading, error, mutate };
 }

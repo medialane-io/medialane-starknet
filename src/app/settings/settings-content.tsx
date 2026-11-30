@@ -5,7 +5,7 @@ import { PortfolioSnapshot, RewardsSnapshot } from "@medialane/ui";
 import { useState } from "react";
 import { useWallet } from "@/hooks/use-wallet";
 import { useCreatorProfile, useUserOrders, useCollectionsByOwner, useTokensByOwner, AssetPicker, ServiceFormShell, type OwnedAsset, cn } from "@medialane/ui";
-import { useMyUsernameClaim } from "@/hooks/use-username-claims";
+import { useMyUsernameClaim } from "@medialane/ui";
 import { useUsernameClaimForm } from "@/hooks/use-username-claim-form";
 import { InlineNote } from "@/components/shared/inline-note";
 import { useDraft } from "@/hooks/use-draft";

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "@medialane/ui/utils/security-headers";
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -50,19 +51,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          {
-            key: "Content-Security-Policy",
-            value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
-          },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=(), payment=()",
-          },
-        ],
+        headers: securityHeaders({ frameAncestors: "'none'", permissions: ["camera", "microphone", "geolocation", "payment"] }),
       },
     ];
   },

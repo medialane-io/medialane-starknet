@@ -14,10 +14,10 @@ import {
   StatPillRow,
   usePlatformStats,
   useMarketplaceFilters,
+  ListingsGrid
 } from "@medialane/ui";
 import { getTokenBySymbol } from "@medialane/sdk";
 import type { ApiOrder } from "@medialane/sdk";
-import { ListingsGrid } from "@/components/marketplace/listings-grid";
 import { ActivityTicker } from "@/components/shared/activity-ticker";
 import { CoinsScanList } from "@/components/coins/coins-scan-list";
 

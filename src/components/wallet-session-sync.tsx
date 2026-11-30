@@ -7,7 +7,7 @@ import { useAccount } from "@starknet-react/core";
 import { useSigner } from "@/hooks/use-signer";
 import { useSession, refreshSession } from "@medialane/ui/utils/use-session";
 import { SESSION_REQUIRED } from "@/lib/account-gate";
-import { MEDIALANE_BACKEND_URL } from "@/lib/constants";
+import { appBackendUrl } from "@medialane/ui/utils/app-client";
 import { nextSessionStep, sessionBelongsTo, signOut, type WalletStatus } from "@/lib/wallet-session";
 
 type AccountSessionValue = {
@@ -31,7 +31,7 @@ export function WalletSessionSync({ children }: { children: React.ReactNode }) {
     setSigningIn(true);
     setError(null);
     try {
-      await signInWithWallet({ backendUrl: MEDIALANE_BACKEND_URL, walletAddress: address, signer, appSource: "MEDIALANE_STARKNET" });
+      await signInWithWallet({ backendUrl: appBackendUrl(), walletAddress: address, signer, appSource: "MEDIALANE_STARKNET" });
       setDeclined((d) => d.filter((x) => x !== address));
       await refreshSession();
       return true;

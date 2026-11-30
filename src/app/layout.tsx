@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Urbanist } from "next/font/google";
-import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Providers } from "./providers";
 import { JsonLd } from "@medialane/ui/json-ld";
 import { APP_URL, defaultRobots } from "@/lib/seo";
@@ -102,18 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${inter.className} ${urbanist.variable}`}>
 
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-18112836088"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'AW-18112836088');
-          `}
-        </Script>
+        <GoogleAnalytics gaId="AW-18112836088" />
         <JsonLd data={siteJsonLd} />
         <Providers>{children}</Providers>
       </body>

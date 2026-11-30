@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { useMyUsernameClaim, submitUsernameClaim, checkUsernameAvailability } from "@/hooks/use-username-claims";
+import { useMyUsernameClaim } from "@medialane/ui";
+import { submitUsernameClaim, checkUsernameAvailability } from "@/hooks/use-username-claims";
 import type { InlineMessage } from "@/components/shared/inline-note";
 
 export type UsernameCheckState = "idle" | "checking" | "available" | "taken";
