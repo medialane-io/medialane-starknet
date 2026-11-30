@@ -10,6 +10,9 @@ import { Wallet, ExternalLink, Loader2 } from "lucide-react";
 import { useWallet } from "@/hooks/use-wallet";
 import { describeError } from "@medialane/ui";
 import { WALLET_INSTALL_URLS, getConnectorIconSrc } from "@/lib/wallet-connectors";
+import { loadCartridgeConnector } from "@/lib/cartridge";
+
+const CARTRIDGE_POSITION = 2;
 
 const CONNECT_OPEN = "ml:connect-open";
 const CONNECT_CLOSE = "ml:connect-close";
@@ -22,7 +25,11 @@ export function useConnectDialog() {
 }
 
 export function ConnectDialog() {
-  const { connectors, connectAsync } = useConnect();
+  const { connectors: browserConnectors, connectAsync } = useConnect();
+  const [cartridge, setCartridge] = useState<Connector | null>(null);
+  const connectors = cartridge
+    ? [...browserConnectors.slice(0, CARTRIDGE_POSITION), cartridge, ...browserConnectors.slice(CARTRIDGE_POSITION)]
+    : browserConnectors;
   const { isConnected, isConnecting: sessionConnecting } = useWallet();
   const [open, setOpen] = useState(false);
   const [connectingId, setConnectingId] = useState<string | null>(null);
@@ -42,6 +49,10 @@ export function ConnectDialog() {
   useEffect(() => {
     if (isConnected) setOpen(false);
   }, [isConnected]);
+
+  useEffect(() => {
+    if (open && !cartridge) void loadCartridgeConnector().then(setCartridge);
+  }, [open, cartridge]);
 
   const handleConnectorClick = async (connector: Connector) => {
     setConnectingId(connector.id);
