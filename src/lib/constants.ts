@@ -6,16 +6,6 @@ export {
   STARKNET_COLLECTION_1155_CONTRACT,
 } from "@medialane/sdk";
 
-const isServer = typeof window === "undefined";
-
-export const MEDIALANE_BACKEND_URL = isServer
-  ? (process.env.NEXT_PUBLIC_MEDIALANE_BACKEND_URL || "http://localhost:3001")
-  : `${window.location.origin}/api/proxy`;
-
-export const MEDIALANE_API_KEY = isServer
-  ? (process.env.MEDIALANE_API_KEY || "")
-  : "";
-
 export const IPFS_GATEWAY = (() => {
   const configured = process.env.NEXT_PUBLIC_PINATA_GATEWAY?.trim();
   if (!configured) return null;
@@ -25,13 +15,3 @@ export const IPFS_GATEWAY = (() => {
 
 export const EXPLORER_URL =
   process.env.NEXT_PUBLIC_EXPLORER_URL || "https://voyager.online";
-
-
-export const DURATION_OPTIONS = [
-  { label: "1 Day", seconds: 86400 },
-  { label: "7 Days", seconds: 604800 },
-  { label: "30 Days", seconds: 2592000 },
-  { label: "6 Months", seconds: 15552000 },
-  { label: "1 Year", seconds: 31536000 },
-  { label: "2 Years", seconds: 63072000 },
-] as const;

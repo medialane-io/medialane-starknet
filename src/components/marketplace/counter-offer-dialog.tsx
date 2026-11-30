@@ -12,7 +12,7 @@ import { Input } from "@medialane/ui/input";
 import { Alert, AlertDescription } from "@medialane/ui/alert";
 import { useWallet } from "@/hooks/use-wallet";
 import { useMarketplace } from "@/hooks/use-marketplace";
-import { DURATION_OPTIONS } from "@/lib/constants";
+import { DURATION_OPTIONS } from "@medialane/ui";
 import { resolveImage } from "@/lib/utils";
 import { useOnOpen } from "@medialane/ui/utils/use-on-open";
 import {
