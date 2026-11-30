@@ -2,7 +2,7 @@
 
 import Link from "@medialane/ui/link";
 import { useWallet } from "@/hooks/use-wallet";
-import { useMyUsernameClaim } from "@/hooks/use-username-claims";
+import { useMyUsernameClaim } from "@medialane/ui";
 import { useUsernameClaimForm } from "@/hooks/use-username-claim-form";
 import { InlineNote } from "@/components/shared/inline-note";
 import { UsernameInput } from "@/components/shared/username-input";

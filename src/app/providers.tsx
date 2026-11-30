@@ -18,7 +18,6 @@ import { AccountPanel } from "@/components/account-panel";
 import { ConnectDialog, useConnectDialog } from "@/components/connect-dialog";
 import { NavThemeToggle } from "@medialane/ui/nav-theme-toggle";
 import { NavConnectButton } from "@/components/nav-connect-button";
-import { SWRConfig } from "swr";
 import { StarknetProvider } from "@/components/starknet-provider";
 import { WalletSessionSync } from "@/components/wallet-session-sync";
 import { useDisconnectWallet, useWallet } from "@/hooks/use-wallet";
@@ -103,29 +102,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-      <SWRConfig
-        value={{
-          onError: (err: unknown) => {
-            const status =
-              err && typeof err === "object" && "status" in err && typeof (err as { status: unknown }).status === "number"
-                ? (err as { status: number }).status
-                : null;
-
-            if (status === 404) return;
-
-            console.error("request failed", err);
-          },
-        }}
-      >
-        <IpfsGatewayFallback primary={IPFS_GATEWAY} />
-        <StarknetProvider>
-            <WalletSessionSync>
-              <AppAdapter>
-                {isStandalone ? children : <Shell>{children}</Shell>}
-              </AppAdapter>
-            </WalletSessionSync>
-        </StarknetProvider>
-      </SWRConfig>
+      <IpfsGatewayFallback primary={IPFS_GATEWAY} />
+      <StarknetProvider>
+          <WalletSessionSync>
+            <AppAdapter>
+              {isStandalone ? children : <Shell>{children}</Shell>}
+            </AppAdapter>
+          </WalletSessionSync>
+      </StarknetProvider>
     </ThemeProvider>
   );
 }

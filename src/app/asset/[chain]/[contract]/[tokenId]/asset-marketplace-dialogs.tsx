@@ -4,11 +4,7 @@ import { useCallback, useState } from "react";
 import type { ApiOrder } from "@medialane/sdk";
 import type { AssetMarketActions, AssetMarketContext } from "@medialane/ui";
 import { useMarketplace } from "@/hooks/use-marketplace";
-import { PurchaseDialog } from "@/components/marketplace/purchase-dialog";
-import { ListingDialog } from "@/components/marketplace/listing-dialog";
-import { OfferDialog } from "@/components/marketplace/offer-dialog";
-import { TransferDialog } from "@/components/marketplace/transfer-dialog";
-import { CancelOrderDialog } from "@/components/marketplace/cancel-order-dialog";
+import { CancelOrderDialog, ListingDialog, OfferDialog, PurchaseDialog, TransferDialog } from "@/components/marketplace/lazy-dialogs";
 
 type TokenStandard = "ERC721" | "ERC1155" | "UNKNOWN";
 
