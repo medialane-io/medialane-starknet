@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Coins } from "lucide-react";
 import { ClaimRouteShell } from "@/components/claim/claim-route-shell";
-import { ClaimCollectionPanel } from "@/components/claim/claim-collection-panel";
+import { ClaimCollectionPanel } from "@medialane/ui";
 import { PageAside } from "@medialane/ui/page-aside";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
