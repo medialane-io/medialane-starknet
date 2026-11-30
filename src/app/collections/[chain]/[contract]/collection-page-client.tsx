@@ -1,16 +1,13 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { CollectionPage, useCollection, useGatedContent, type CollectionPageSlots } from "@medialane/ui";
+import { CollectionPage, useCollection, type CollectionPageSlots } from "@medialane/ui";
 import { useCoin } from "@/hooks/use-coins";
 import { CollectionServiceAction } from "@/components/services/collection-service-action";
 import { CoinPageClient, CoinPageSkeleton } from "./coin-page-client";
-import { useMarketActions } from "@/lib/use-market-actions";
 
 
 const SLOTS: CollectionPageSlots = {
-  useMarketActions,
-  useGatedContent,
   ServiceAction: CollectionServiceAction,
 };
 

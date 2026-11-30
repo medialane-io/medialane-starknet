@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { createSeo } from "@medialane/ui/utils/seo";
 
-export type { BreadcrumbItem } from "@medialane/ui/utils/seo";
-
 export const {
   APP_URL,
   absoluteUrl,
   defaultRobots,
-  truncateDescription,
   buildSocialMetadata,
   buildBreadcrumbJsonLd,
   buildProductJsonLd,
