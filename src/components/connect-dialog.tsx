@@ -9,7 +9,7 @@ import { Button } from "@medialane/ui/button";
 import { Wallet, ExternalLink, Loader2 } from "lucide-react";
 import { useWallet } from "@/hooks/use-wallet";
 import { describeError } from "@medialane/ui";
-import { WALLET_INSTALL_URLS, getConnectorIconSrc } from "@/lib/wallet-connectors";
+import { WALLET_INSTALL_URLS, getConnectorIconSrc, offeredWallets } from "@/lib/wallet-connectors";
 import { loadCartridgeConnector } from "@/lib/cartridge";
 
 const CARTRIDGE_POSITION = 2;
@@ -25,7 +25,8 @@ export function useConnectDialog() {
 }
 
 export function ConnectDialog() {
-  const { connectors: browserConnectors, connectAsync } = useConnect();
+  const { connectors: allBrowserConnectors, connectAsync } = useConnect();
+  const browserConnectors = offeredWallets(allBrowserConnectors);
   const [cartridge, setCartridge] = useState<Connector | null>(null);
   const connectors = cartridge
     ? [...browserConnectors.slice(0, CARTRIDGE_POSITION), cartridge, ...browserConnectors.slice(CARTRIDGE_POSITION)]
@@ -135,7 +136,7 @@ export function ConnectDialog() {
                 })
               ) : (
                 <p className="text-xs text-muted-foreground py-2">
-                  No browser wallets detected. Install Ready or Braavos to continue.
+                  No browser wallets detected. Install Ready X or Braavos to continue.
                 </p>
               )}
               {connectError && <p role="alert" className="text-sm text-destructive">{connectError}</p>}
