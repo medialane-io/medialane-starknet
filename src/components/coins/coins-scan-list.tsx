@@ -6,11 +6,10 @@ import { useCoins as useCoinsData } from "@/hooks/use-coins";
 import { useCoinPriceAdapter } from "./use-coin-price-adapter";
 import { coinHref } from "@/lib/routes";
 
-type CoinFilter = "all" | "creator" | "memecoin";
+type CoinFilter = "all" | "memecoin";
 
 const FILTERS: [CoinFilter, string][] = [
-  ["all", "All tokens"],
-  ["creator", "Creator Coins"],
+  ["all", "All coins"],
   ["memecoin", "Memecoins"],
 ];
 

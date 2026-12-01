@@ -29,7 +29,7 @@ export function CoinPageClient({ coin }: { coin: ApiCoin }) {
   const bannerUrl = resolveImage(bannerSource);
 
   const service = getService(coin.service);
-  const serviceLabel = service?.displayName ?? "Creator Coin";
+  const serviceLabel = service?.displayName ?? "Coin";
 
   const { guarantees, isLoading: guaranteesLoading } = useCoinGuarantees(contract);
 
@@ -71,7 +71,7 @@ export function CoinPageClient({ coin }: { coin: ApiCoin }) {
               <CoinAvatar url={bannerUrl} symbol={coin.symbol} />
               <div className="min-w-0">
                 <h1 className="text-3xl sm:text-4xl font-bold leading-tight truncate">
-                  {coin.name ?? "Creator Coin"}
+                  {coin.name ?? "Coin"}
                 </h1>
                 <div className="flex items-center gap-2 mt-1 flex-wrap">
                   {coin.symbol && (
@@ -159,7 +159,7 @@ export function CoinPageClient({ coin }: { coin: ApiCoin }) {
               >
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
-              <ShareButton title={coin.name ?? "Creator Coin"} variant="ghost" size="icon" />
+              <ShareButton title={coin.name ?? "Coin"} variant="ghost" size="icon" />
             </div>
           </div>
         </div>
