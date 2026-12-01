@@ -1,5 +1,5 @@
 import { navGroups } from "@medialane/ui";
-import { Coins, Gift, Repeat2 } from "lucide-react";
+import { Repeat2 } from "lucide-react";
 
 export const NAV_COMMANDS = navGroups([
   {
@@ -11,16 +11,14 @@ export const NAV_COMMANDS = navGroups([
     heading: "Navigate",
     items: [
       "collections", "coins", "rewards", "airdrop",
-      { id: "claim", label: "Genesis Claim", icon: Gift, href: "/claim", keywords: ["airdrop", "claim", "free", "drop", "genesis"] },
       "settings",
     ],
   },
   {
-    heading: "Creator Launchpad",
+    heading: "Launchpad",
     items: [
       "mint-ip-asset", "mint-editions", "remix", "create-collection", "create-1155", "nft-drop",
       "launch-coin",
-      { id: "claim-memecoin", label: "Existing Memecoin", icon: Coins, href: "/launchpad/memecoin", keywords: ["memecoin", "claim", "coin", "starknet", "unrug", "token"] },
       "pop-create", "tickets-create", "club-create", "sponsorship-create",
     ],
   },

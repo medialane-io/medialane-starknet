@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const parsedChain = chainFromSlug(chain);
   const col = await fetchCollectionMeta(address);
 
-  const name = col?.name ?? "Creator Coin";
+  const name = col?.name ?? "Coin";
   const description = col?.description ?? `Buy, hold, and trade ${name} on Medialane.`;
   const rawImage = col?.image;
   const imageUrl = rawImage ? ipfsToHttpServer(rawImage) : undefined;
@@ -41,7 +41,7 @@ export default async function CoinDetailPage({ params }: Props) {
   if (!parsedChain) notFound();
   const col = await fetchCollectionMeta(address);
 
-  const name = col?.name ?? "Creator Coin";
+  const name = col?.name ?? "Coin";
   const rawImage = col?.image;
   const imageUrl = rawImage ? ipfsToHttpServer(rawImage) : undefined;
   const coinPath = coinHref(parsedChain, address);

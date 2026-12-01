@@ -14,8 +14,8 @@
   "dependencies": {
     "@cartridge/connector": "^0.13.16",
     "@hookform/resolvers": "^5.9.2",
-    "@medialane/sdk": "0.244.0",
-    "@medialane/ui": "0.406.0",
+    "@medialane/sdk": "0.245.0",
+    "@medialane/ui": "0.407.0",
     "@next/third-parties": "^16.2.6",
     "@radix-ui/react-dialog": "^1.1.15",
     "@starknet-react/chains": "^5.0.3",
