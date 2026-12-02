@@ -4,7 +4,7 @@ import Link from "@medialane/ui/link";
 import { Package, Globe, Share2, ShieldCheck, Palette, ArrowRight } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { WalletGate } from "@/components/claim/wallet-gate";
-import { ClaimCollectionPanel } from "@medialane/ui";
+import { AddToMedialane } from "@medialane/ui";
 import { UsernameClaimPanel } from "@/components/shared/username-claim-panel";
 import { BackButton, IconTile, PageContainer, PageHeader, SectionHeading } from "@medialane/ui";
 
@@ -56,16 +56,7 @@ export function ClaimPageClient() {
       </section>
 
       <section className="space-y-8">
-        <SectionDivider label="Claim your collection" />
-        <div className="space-y-6">
-          <SectionHeading
-            title="Existing Collection"
-            subtitle="Link a Starknet collection to your profile."
-          />
-          <WalletGate>
-            <ClaimCollectionPanel />
-          </WalletGate>
-        </div>
+        <AddToMedialane />
       </section>
 
       <section className="space-y-8">
