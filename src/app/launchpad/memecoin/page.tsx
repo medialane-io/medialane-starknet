@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Coins } from "lucide-react";
 import { ClaimRouteShell } from "@/components/claim/claim-route-shell";
-import { ClaimCollectionPanel } from "@medialane/ui";
+import { ClaimCoinPanel } from "@medialane/ui";
 import { PageAside } from "@medialane/ui/page-aside";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
@@ -24,7 +24,7 @@ export default function MemecoinClaimPage() {
       subtitle="Connect a memecoin you've already launched to your creator profile."
       aside={<PageAside kind="claimMemecoin" />}
     >
-      <ClaimCollectionPanel kind="coin" helperText="Paste the coin contract address." />
+      <ClaimCoinPanel />
     </ClaimRouteShell>
   );
 }
