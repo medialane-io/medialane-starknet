@@ -13,7 +13,8 @@ import { ConnectDialog, useConnectDialog } from "@/components/connect-dialog";
 import { NavThemeToggle } from "@medialane/ui/nav-theme-toggle";
 import { NavConnectButton } from "@/components/nav-connect-button";
 import { useDisconnectWallet, useWallet } from "@/hooks/use-wallet";
-import { SiteFooter } from "@/components/site-footer";
+import { SiteFooter } from "@medialane/ui/site-footer";
+import { MEDIALANE_STARKNET_URL } from "@medialane/ui/data/site-footer";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
 
@@ -63,7 +64,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <HeaderWalletTrigger />
       </div>
       <main className="min-w-0 flex-1 bg-background overflow-x-hidden">{children}</main>
-      <SiteFooter />
+      <SiteFooter siteUrl={MEDIALANE_STARKNET_URL} />
     </div>
   );
 }
