@@ -14,11 +14,11 @@ const urbanist = Urbanist({ subsets: ["latin"], display: "swap", variable: "--fo
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: "Medialane — Creator Launchpad & IP Marketplace",
+    default: "Medialane Creator Launchpad & NFT Marketplace",
     template: "%s | Medialane",
   },
-  description: "Launch and collect digital assets with Starknet wallets.",
-  keywords: ["NFT", "IP", "Launchpad", "Starknet", "Creator", "Marketplace"],
+  description: "Create and trade digital assets with privacy by design. Creators and owners receive 99% of every sale.",
+  keywords: ["NFT", "Launchpad", "Creator", "Marketplace"],
   authors: [{ name: "Medialane" }],
   icons: {
     icon: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     title: "Medialane",
-    description: "Creator launchpad & IP marketplace on Starknet",
+    description: "Create and trade digital assets with privacy by design. Creators and owners receive 99% of every sale.",
     siteName: "Medialane",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Medialane" }],
   },

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { address } = await params;
 
   const title = `@${address}`;
-  const description = `Creator profile for @${address} on Medialane.`;
+  const description = `See what @${address} creates and collects.`;
   return {
     title,
     description,

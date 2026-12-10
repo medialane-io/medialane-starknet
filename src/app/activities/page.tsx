@@ -3,7 +3,7 @@ import { ActivitiesPage } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Activities";
-const description = "Global marketplace activity on Medialane.";
+const description = "Follow every sale and listing across the marketplace as it happens.";
 
 export const metadata: Metadata = {
   title,

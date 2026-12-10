@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fetchCollectionMeta, ipfsToHttpServer } from "@/lib/api-server";
-import { canonical, buildBreadcrumbJsonLd, buildProductJsonLd, buildSocialMetadata } from "@/lib/seo";
+import { canonical, buildBreadcrumbJsonLd, buildProductJsonLd, buildSocialMetadata, NOT_IN_SEARCH } from "@/lib/seo";
 import { chainFromSlug, coinHref } from "@/lib/routes";
 import { JsonLd } from "@medialane/ui/json-ld";
 import CollectionPageClient from "@/app/collections/[chain]/[contract]/collection-page-client";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const col = await fetchCollectionMeta(address);
 
   const name = col?.name ?? "Coin";
-  const description = col?.description ?? `Buy, hold, and trade ${name} on Medialane.`;
+  const description = col?.description ?? `Buy and trade ${name} directly from this page.`;
   const rawImage = col?.image;
   const imageUrl = rawImage ? ipfsToHttpServer(rawImage) : undefined;
 
@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     alternates: canonical(coinHref(parsedChain ?? "STARKNET", address)),
     ...buildSocialMetadata({ title: name, description, imageUrl }),
+    ...(col === null && NOT_IN_SEARCH),
   };
 }
 

@@ -3,7 +3,7 @@ import { RemixBrowsePage } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "NFT Remix | Launchpad";
-const description = "Create a new NFT from an existing one, with its own license and recorded credit to the original.";
+const description = "Create a new work from an existing one. It gets its own license and credits the original creator.";
 
 export const metadata: Metadata = {
   title,

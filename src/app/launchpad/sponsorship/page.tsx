@@ -3,7 +3,7 @@ import { SponsorshipContent } from "./sponsorship-content";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "IP Sponsorship";
-const description = "Sponsorship offers and licenses for NFTs on Medialane.";
+const description = "Receive sponsorship offers for your work and agree on licensing terms with each sponsor.";
 
 export const metadata: Metadata = {
   title,

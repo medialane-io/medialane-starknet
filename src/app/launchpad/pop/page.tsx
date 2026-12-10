@@ -3,7 +3,7 @@ import { PopPage } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "POP Protocol";
-const description = "Issue soulbound certificates as lasting proof of participation and achievement.";
+const description = "Give attendees a lasting certificate that proves they were there.";
 
 export const metadata: Metadata = {
   title,

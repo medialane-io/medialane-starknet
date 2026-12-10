@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fetchTokenMeta, fetchCollectionMeta, ipfsToHttpServer } from "@/lib/api-server";
-import { canonical, buildBreadcrumbJsonLd, buildProductJsonLd, buildSocialMetadata } from "@/lib/seo";
+import { canonical, buildBreadcrumbJsonLd, buildProductJsonLd, buildSocialMetadata, NOT_IN_SEARCH } from "@/lib/seo";
 import { chainFromSlug, assetHref, collectionHref } from "@/lib/routes";
 import { JsonLd } from "@medialane/ui/json-ld";
 import AssetPageClient from "./asset-page-client";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const token = await fetchTokenMeta(contract, tokenId);
 
   const name        = token?.metadata?.name ?? `Token #${tokenId}`;
-  const description = token?.metadata?.description ?? "View this IP asset on Medialane.";
+  const description = token?.metadata?.description ?? "See this work's license, owner and history, and buy or license it.";
   const rawImage    = token?.metadata?.image;
   const imageUrl    = rawImage ? ipfsToHttpServer(rawImage) : undefined;
 
@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: canonical(assetHref(parsedChain ?? "STARKNET", contract, tokenId)),
     ...buildSocialMetadata({ title: name, description, imageUrl }),
+    ...(token === null && NOT_IN_SEARCH),
   };
 }
 
@@ -44,7 +45,7 @@ export default async function AssetPage({ params }: Props) {
   ]);
 
   const name        = token?.metadata?.name ?? `Token #${tokenId}`;
-  const description = token?.metadata?.description ?? "View this IP asset on Medialane.";
+  const description = token?.metadata?.description ?? "See this work's license, owner and history, and buy or license it.";
   const rawImage    = token?.metadata?.image;
   const imageUrl    = rawImage ? ipfsToHttpServer(rawImage) : undefined;
   const collectionName = collection?.name ?? "Collection";
@@ -69,7 +70,7 @@ export default async function AssetPage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <AssetPageClient initialToken={token} initialCollection={collection} />
+      <AssetPageClient initialToken={token ?? null} initialCollection={collection ?? null} />
     </>
   );
 }

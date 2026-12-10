@@ -20,7 +20,7 @@ import { cn, IconTile } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Creator Studio";
-const description = "New revenue for your intellectual property.";
+const description = "Turn your work into drops, editions, tickets and memberships, each with a license you set.";
 
 export const metadata: Metadata = {
   title,

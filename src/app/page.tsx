@@ -3,9 +3,9 @@ import { HomePage } from "@/components/home";
 import { fetchFeaturedCollections } from "@/lib/api-server";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
-const title = "Medialane — Creator Launchpad + NFT Marketplace";
+const title = "Medialane Creator Launchpad & NFT Marketplace";
 const description =
-  "Create and trade intellectual property on Starknet.";
+  "Create and trade digital assets with privacy by design. Creators and owners receive 99% of every sale.";
 
 export const metadata: Metadata = {
   title,
