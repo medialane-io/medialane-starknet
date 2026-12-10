@@ -3,7 +3,7 @@ import { AccountsPage as AccountsPageClient } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Accounts";
-const description = "Browse accounts on Medialane.";
+const description = "Find creators and collectors and see what they create and collect.";
 
 export const metadata: Metadata = {
   title,

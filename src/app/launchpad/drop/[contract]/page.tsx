@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { fetchDropMeta, ipfsToHttpServer } from "@/lib/api-server";
-import { canonical, buildBreadcrumbJsonLd, buildProductJsonLd, buildSocialMetadata } from "@/lib/seo";
+import { canonical, buildBreadcrumbJsonLd, buildProductJsonLd, buildSocialMetadata, NOT_IN_SEARCH } from "@/lib/seo";
 import { DropDetailPage } from "@medialane/ui";
 import { JsonLd } from "@medialane/ui/json-ld";
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const drop = await fetchDropMeta(contract);
 
   const name        = drop?.name ?? "Collection Drop";
-  const description = drop?.description ?? `Claim ${name} on Medialane.`;
+  const description = drop?.description ?? `Claim ${name} directly from the creator.`;
   const rawImage    = drop?.image;
   const imageUrl    = rawImage ? ipfsToHttpServer(rawImage) : undefined;
 
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: canonical(`/launchpad/drop/${contract}`),
     ...buildSocialMetadata({ title: name, description, imageUrl }),
+    ...(drop === null && NOT_IN_SEARCH),
   };
 }
 

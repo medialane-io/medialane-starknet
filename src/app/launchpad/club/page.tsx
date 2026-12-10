@@ -3,7 +3,7 @@ import { ServiceCollectionsPage } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "IP Club";
-const description = "Create memberships that give your community access to the benefits you offer.";
+const description = "Run a membership for your community. Members get your benefits and the member list stays private.";
 
 export const metadata: Metadata = {
   title,

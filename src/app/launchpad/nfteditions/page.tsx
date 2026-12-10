@@ -3,7 +3,7 @@ import { EditionsPage } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Limited Edition NFT | Launchpad";
-const description = "Create an immutable, licensed NFT in multiple copies for your audience to collect and trade.";
+const description = "Release a work in a set number of copies your audience can collect and resell, each carrying your license.";
 
 export const metadata: Metadata = {
   title,

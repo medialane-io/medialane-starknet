@@ -4,7 +4,7 @@ import { fetchActiveOrders } from "@/lib/api-server";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Marketplace";
-const description = "Buy and license IP assets on Medialane.";
+const description = "Trade and license digital assets with full ownership. Sellers receive 99% of every sale, and each asset carries its license.";
 
 export const metadata: Metadata = {
   title,

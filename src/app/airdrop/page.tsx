@@ -15,14 +15,14 @@ import { canonical } from "@/lib/seo";
 import { IconTile } from "@medialane/ui";
 
 export const metadata: Metadata = {
-  title: "Creator's Airdrop | Medialane",
+  title: "Creator's Airdrop",
   description:
-    "How the Medialane Creator's Airdrop works.",
+    "Earn XP when you create and trade, and share in the Creator Fund until July 2027.",
   alternates: canonical("/airdrop"),
   openGraph: {
     title: "Creator's Airdrop | Medialane",
     description:
-      "How the Medialane Creator's Airdrop works.",
+      "Earn XP when you create and trade, and share in the Creator Fund until July 2027.",
     url: "/airdrop",
     type: "website",
   },

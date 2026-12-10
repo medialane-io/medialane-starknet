@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const config = IP_TYPE_DATA.find((type) => type.slug === ipType);
   if (!config) return {};
   const title = config.label;
-  const description = `Browse all ${config.label} IP assets indexed on Medialane — Creator Launchpad + NFT Marketplace.`;
+  const description = `Discover ${config.label} from creators, each work with its license and ownership history.`;
   return {
     title,
     description,

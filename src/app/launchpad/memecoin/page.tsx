@@ -6,7 +6,7 @@ import { PageAside } from "@medialane/ui/page-aside";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Existing Memecoin";
-const description = "Connect a memecoin you've already launched to your creator profile.";
+const description = "Link a coin you already launched to your creator profile.";
 
 export const metadata: Metadata = {
   title,

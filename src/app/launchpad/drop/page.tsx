@@ -3,7 +3,7 @@ import { DropsPage } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "NFT Drop";
-const description = "Launch a new collection your audience can get directly from you, for free or at your price.";
+const description = "Release a collection with claim windows and an allowlist, free or at your price.";
 
 export const metadata: Metadata = {
   title,

@@ -3,7 +3,7 @@ import { LaunchpadContent } from "./launchpad-content";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Launchpad";
-const description = "Create NFTs, collections and coins on Medialane.";
+const description = "Turn your work into drops, editions, tickets and memberships, each with a license you set.";
 
 export const metadata: Metadata = {
   title,
