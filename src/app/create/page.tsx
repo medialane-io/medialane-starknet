@@ -142,8 +142,8 @@ export default function CreatePage() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-tight text-foreground">
-            Create digital assets{" "}
-            <span className="text-primary">on Medialane</span>
+            Mint, protect &amp;{" "}
+            <span className="text-primary">generate revenue</span>
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-lg">
