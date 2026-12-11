@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 export default function SettingsPage() {
   return (
     <ConnectGate
-      title="Connect your wallet"
-      subtitle="Connect your wallet to manage your account settings."
+      title="Connect a wallet"
+      subtitle="Connect a wallet to manage account settings."
     >
       <SettingsContent />
     </ConnectGate>

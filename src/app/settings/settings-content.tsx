@@ -99,7 +99,7 @@ export default function SettingsContent() {
   const headerProps = {
     icon: <SettingsIcon className="h-4 w-4 text-white" />,
     title: "Profile Settings",
-    subtitle: "Manage your public creator identity.",
+    subtitle: "The public creator profile.",
   };
 
   if (profileLoading || (walletAddress && !profile && profileLoading !== false)) {
@@ -144,7 +144,7 @@ export default function SettingsContent() {
               Username
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Claim a unique handle for your shareable profile URL.
+              Claim a unique handle for a shareable profile URL.
             </p>
           </div>
 
@@ -154,9 +154,9 @@ export default function SettingsContent() {
               <div className="rounded-xl border border-border bg-muted/20 p-4 flex items-start gap-3">
                 <AtSign className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-foreground">Verify your username status</p>
+                  <p className="text-sm font-medium text-foreground">Verify the username status</p>
                   <p className="text-sm text-muted-foreground mt-0.5">
-                    Sign a message with your wallet to check whether you already have a username.
+                    Sign a message with the wallet to check for an existing username.
                   </p>
                   <VerifyWithWalletButton className="mt-3" />
                 </div>
@@ -171,7 +171,7 @@ export default function SettingsContent() {
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-foreground">Username active</p>
                   <p className="text-sm text-muted-foreground mt-0.5">
-                    Your profile is live at{" "}
+                    The profile is live at{" "}
                     <a
                       href={profileHref({ username: approvedUsername })}
                       className="tabular-nums font-medium text-primary hover:underline"
@@ -194,7 +194,7 @@ export default function SettingsContent() {
                     </Badge>
                   </div>
                   <p className="text-sm text-muted-foreground mt-0.5">
-                    <span className="tabular-nums font-medium text-foreground">@{claim.username}</span> is awaiting DAO review. You&apos;ll be notified by email once processed.
+                    <span className="tabular-nums font-medium text-foreground">@{claim.username}</span> is awaiting DAO review. An email arrives once it is processed.
                   </p>
                 </div>
               </div>
@@ -210,7 +210,7 @@ export default function SettingsContent() {
                       <span className="tabular-nums text-foreground">@{claim.username}</span> was not approved.
                       {claim.adminNotes && <span className="ml-1 italic">&ldquo;{claim.adminNotes}&rdquo;</span>}
                     </p>
-                    <p className="text-sm text-muted-foreground mt-1">You can submit a new claim below.</p>
+                    <p className="text-sm text-muted-foreground mt-1">A new claim can be submitted below.</p>
                   </div>
                 </div>
                 <UsernameInput form={usernameForm} disabled={!walletAddress} />
@@ -235,10 +235,10 @@ export default function SettingsContent() {
         <div className="space-y-4">
           <div>
             <h3 className="text-sm font-semibold text-foreground">Identity</h3>
-            <p className="text-xs text-muted-foreground mt-0.5">Your public profile</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Public profile</p>
           </div>
           <div className="border-t border-border pt-4 space-y-4">
-            {field("name", "Name", "Your name")}
+            {field("name", "Name", "Name")}
             <div className="space-y-1.5">
               <Label htmlFor="bio">Bio</Label>
               <Textarea
@@ -246,7 +246,7 @@ export default function SettingsContent() {
                 value={form.bio}
                 onChange={(e) => edit({ bio: e.target.value })}
                 rows={3}
-                placeholder="Tell the world about yourself and what you create…"
+                placeholder="A short bio…"
               />
             </div>
           </div>
@@ -255,7 +255,7 @@ export default function SettingsContent() {
         <div className="space-y-4">
           <div>
             <h3 className="text-sm font-semibold text-foreground">Media</h3>
-            <p className="text-xs text-muted-foreground mt-0.5">Images for your profile</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Profile images</p>
           </div>
           <div className="border-t border-border pt-4 space-y-4">
             <div className="space-y-1.5">
@@ -277,7 +277,7 @@ export default function SettingsContent() {
         <div className="space-y-4">
           <div>
             <h3 className="text-sm font-semibold text-foreground">Links</h3>
-            <p className="text-xs text-muted-foreground mt-0.5">Your web presence</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Links</p>
           </div>
           <div className="border-t border-border pt-4 space-y-4">
             {field("websiteUrl", "Website", "https://…")}

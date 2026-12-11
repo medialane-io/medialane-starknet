@@ -20,7 +20,7 @@ import { cn, IconTile } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Creator Studio";
-const description = "Turn your work into drops, editions, tickets and memberships, each with a license you set.";
+const description = "Turn creative work into drops, editions, tickets and memberships, each with its own license.";
 
 export const metadata: Metadata = {
   title,
@@ -40,20 +40,20 @@ const FEATURES = [
   {
     icon: Rocket,
     title: "Creator Launchpad",
-    body: "Launch collections and assets in a few clicks.",
+    body: "Launch collections and assets from the Launchpad.",
     border: "border-violet-500/20",
     bg: "bg-violet-500/5",
   },
   {
     icon: Store,
     title: "NFT Marketplace",
-    body: "Earn royalties on every resale.",
+    body: "Creators receive a royalty on marketplace resales.",
     border: "border-blue-500/20",
     bg: "bg-blue-500/5",
   },
   {
     icon: Fingerprint,
-    title: "Immutable Provenance",
+    title: "Provenance",
     body: "Timestamped proof of ownership.",
     border: "border-emerald-500/20",
     bg: "bg-emerald-500/5",
@@ -61,14 +61,14 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: "Censorship Resistance",
-    body: "Content stays onchain for good.",
+    body: "Records stay on a public blockchain.",
     border: "border-rose-500/20",
     bg: "bg-rose-500/5",
   },
   {
     icon: Lock,
-    title: "Onchain Sovereignty",
-    body: "Self-custodied assets you control.",
+    title: "Self-custody",
+    body: "Assets stay in the owner's wallet.",
     border: "border-indigo-500/20",
     bg: "bg-indigo-500/5",
   },
@@ -95,7 +95,7 @@ const FEATURES = [
   },
   {
     icon: Cpu,
-    title: "Onchain Composability",
+    title: "Readable terms",
     body: "Apps and AI can read IP permissions onchain.",
     border: "border-teal-500/20",
     bg: "bg-teal-500/5",
@@ -115,7 +115,7 @@ const ACTIONS = [
     icon: ImagePlus,
     label: "Create Single NFT",
     description:
-      "Create an immutable NFT with licensing for your content.",
+      "Create an NFT with a license for the work.",
     ring: "hover:ring-violet-500/30",
   },
   {
@@ -123,7 +123,7 @@ const ACTIONS = [
     icon: Layers,
     label: "Create NFT Collection",
     description:
-      "Create an onchain collection you own for a series, project or catalog.",
+      "Create an onchain collection owned by its creator, for a series, project or catalog.",
     ring: "hover:ring-blue-500/30",
   },
 ] as const;
@@ -142,12 +142,12 @@ export default function CreatePage() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-tight text-foreground">
-            Mint, protect &amp;{" "}
-            <span className="text-primary">generate revenue</span>
+            Create digital assets{" "}
+            <span className="text-primary">on Medialane</span>
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-lg">
-            Unique monetization services — global, and truly yours on Starknet.
+            Assets with licensing and sales, held in the creator&apos;s own wallet on Starknet.
           </p>
         </div>
 
@@ -212,8 +212,8 @@ export default function CreatePage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-8">
             {[
               { value: "181", label: "Countries protected" },
-              { value: "Zero fees", label: "to mint & sell" },
-              { value: "Direct", label: "to your wallet" },
+              { value: "1%", label: "platform fee" },
+              { value: "Direct", label: "to the seller's wallet" },
               { value: "Programmable", label: "royalties & licensing" },
             ].map(({ value, label }) => (
               <div key={label} className="text-center space-y-1">

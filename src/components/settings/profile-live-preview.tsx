@@ -27,7 +27,7 @@ export function ProfileLivePreview({
 }) {
   const avatarUrl = resolveImage(form.avatarImage);
   const { h1 } = addressPalette(walletAddress ?? "0x0");
-  const profileName = form.name || "Your name";
+  const profileName = form.name || "Name";
   const { data: rewards } = useRewards(walletAddress);
 
   return (

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: canonical("/claim/username"),
   openGraph: {
     title: "Username — Medialane",
-    description: "Reserve your creator page URL at medialane.io/creator/yourname.",
+    description: "Reserve a creator page URL at medialane.io/creator/name.",
     type: "website",
     url: "/claim/username",
   },
@@ -23,7 +23,7 @@ export default function ClaimUsernamePage() {
     <ClaimRouteShell
       icon={<AtSign className="h-4 w-4 text-white" />}
       title="Username"
-      subtitle="Reserve your creator URL at medialane.io/creator/yourname."
+      subtitle="Reserve a creator URL at medialane.io/creator/name."
       aside={<PageAside kind="claimUsername" />}
     >
       <UsernameClaimPanel bare />

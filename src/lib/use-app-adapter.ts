@@ -24,7 +24,7 @@ export function useAppAdapter(): MedialaneApp {
     connectLabel: "Connect wallet",
     companion: {
       title: "Trade with Google or email",
-      description: "Open this asset on Medialane and trade with your email.",
+      description: "Open this asset on medialane.io to trade with an email account.",
       icon: Mail,
       origin: "https://medialane.io",
     },

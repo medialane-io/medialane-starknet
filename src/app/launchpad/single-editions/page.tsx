@@ -4,7 +4,7 @@ import { PageAside } from "@medialane/ui/page-aside";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Single NFT | Launchpad";
-const description = "Publish one work as an NFT with the license you choose. Authorship is protected under international law.";
+const description = "Publish one work as an NFT with a chosen license. Copyright applies in the 181 Berne Convention countries.";
 
 export const metadata: Metadata = {
   title,
