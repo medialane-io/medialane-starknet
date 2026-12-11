@@ -167,7 +167,7 @@ export function AccountPanel() {
           <div className="space-y-1">
             <p className="text-xs font-bold text-red-200">Switch network needed</p>
             <p className="text-2xs leading-relaxed text-red-200/60">
-              Switch to {NETWORK.name} in your wallet to interact with Medialane.
+              Switch to {NETWORK.name} in the wallet to interact with Medialane.
             </p>
           </div>
         </div>

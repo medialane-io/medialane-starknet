@@ -34,7 +34,7 @@ export function UsernameClaimPanel({ bare = false }: { bare?: boolean } = {}) {
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2 text-sm">
             <CheckCircle className="h-4 w-4 text-green-500 shrink-0" />
-            <span className="text-muted-foreground">Your username:</span>
+            <span className="text-muted-foreground">Username:</span>
             <a href={profileHref({ username: approvedUsername })} className="tabular-nums font-medium text-primary hover:underline">
               @{approvedUsername}
             </a>
@@ -59,7 +59,7 @@ export function UsernameClaimPanel({ bare = false }: { bare?: boolean } = {}) {
           </div>
         )}
         <p className="text-sm text-muted-foreground">
-          Sign a message with your wallet to check whether you already have a username.
+          Sign a message with the wallet to check whether a username already exists.
         </p>
         <VerifyWithWalletButton disabled={!walletAddress} />
       </div>
@@ -78,7 +78,7 @@ export function UsernameClaimPanel({ bare = false }: { bare?: boolean } = {}) {
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Clock className="h-4 w-4 text-yellow-500 shrink-0" />
           <span>
-            Your claim for{" "}
+            The claim for{" "}
             <span className="tabular-nums font-medium text-foreground">@{claim.username}</span> is pending DAO review.
           </span>
           <Badge variant="soft" className="border-yellow-500/30 text-yellow-400 bg-yellow-500/10 ml-1">
@@ -94,7 +94,7 @@ export function UsernameClaimPanel({ bare = false }: { bare?: boolean } = {}) {
       {!bare && (
         <div className="flex items-center gap-2">
           <AtSign className="h-4 w-4 text-primary" />
-          <p className="font-semibold">Claim Your Username</p>
+          <p className="font-semibold">Claim a username</p>
         </div>
       )}
 
@@ -102,7 +102,7 @@ export function UsernameClaimPanel({ bare = false }: { bare?: boolean } = {}) {
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <XCircle className="h-4 w-4 text-red-500 shrink-0" />
           <span>
-            Your claim for <span className="tabular-nums">@{claim.username}</span> was rejected.
+            The claim for <span className="tabular-nums">@{claim.username}</span> was rejected.
             {claim.adminNotes && <span className="ml-1 italic">&ldquo;{claim.adminNotes}&rdquo;</span>}
           </span>
         </div>

@@ -48,7 +48,7 @@ export function UsernameInput({ form, disabled }: { form: UsernameClaimForm; dis
         <p className="text-xs text-destructive">{checkReason ?? "That username is not available."}</p>
       )}
       {checkState === "available" && (
-        <p className="text-xs text-green-600 dark:text-green-500 font-medium">@{input} is available!</p>
+        <p className="text-xs text-green-600 dark:text-green-500 font-medium">@{input} is available</p>
       )}
     </div>
   );

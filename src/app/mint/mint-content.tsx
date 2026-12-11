@@ -15,13 +15,13 @@ const MINT_COPY: MintLandingCopy = {
     cards: [
       { title: "Join for free", body: "Connect a Starknet wallet in seconds." },
       { title: "Creator fund", body: "Fund distributions for all participants." },
-      { title: "Boost your chances", body: "Create and collect" },
+      { title: "Boost the chances", body: "Create and collect" },
     ],
   },
   how: {
     eyebrow: "How it works",
     title: "Join in seconds.",
-    account: { title: "Connect your wallet", tag: "Joined", body: "Use your Starknet wallet." },
+    account: { title: "Connect a wallet", tag: "Joined", body: "Use a Starknet wallet." },
     create: {
       tag: "Bonus",
       title: "Create content",

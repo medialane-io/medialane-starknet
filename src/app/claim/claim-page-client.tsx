@@ -40,7 +40,7 @@ export function ClaimPageClient() {
             <div className="flex-1 min-w-0">
               <h2 className="text-xl font-bold">Genesis NFT</h2>
               <p className="text-sm text-muted-foreground mt-1">
-                The Medialane Genesis NFT is the first collection minted on our launchpad.
+                The Medialane Genesis NFT is the first collection minted on the Medialane launchpad.
                 Holders get early access, governance rights, and exclusive creator perks.
               </p>
             </div>
@@ -60,14 +60,14 @@ export function ClaimPageClient() {
       </section>
 
       <section className="space-y-8">
-        <SectionDivider label="Claim your creator page" />
+        <SectionDivider label="Claim a creator page" />
         <div className="space-y-6">
           <SectionHeading
             title="Username"
             subtitle={
               <>
-                Reserve your creator URL at{" "}
-                <span className="tabular-nums text-foreground">medialane.io/creator/yourname</span>.
+                Reserve a creator URL at{" "}
+                <span className="tabular-nums text-foreground">medialane.io/creator/name</span>.
               </>
             }
           />
@@ -78,11 +78,11 @@ export function ClaimPageClient() {
       </section>
 
       <section className="space-y-8">
-        <SectionDivider label="Your collection page" />
+        <SectionDivider label="Collection page" />
         <div className="space-y-6">
           <SectionHeading
             title="Branded Drop Page"
-            subtitle="Every collection you deploy on Medialane gets a fully branded, shareable page — no setup required."
+            subtitle="Every collection deployed on Medialane gets a fully branded, shareable page — no setup required."
           />
           <div className="rounded-2xl border border-border bg-card p-5 sm:p-8 space-y-5">
 
@@ -108,7 +108,7 @@ export function ClaimPageClient() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold">One shareable link</p>
-                  <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">Share your collection.</p>
+                  <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">Share the collection.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">

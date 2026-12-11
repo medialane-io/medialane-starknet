@@ -4,11 +4,11 @@ import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Claims & Drops — Medialane",
-  description: "Claim your Genesis NFT, import your Starknet collection, or reserve your creator username on Medialane.",
+  description: "Claim the Genesis NFT, import a Starknet collection, or reserve a creator username on Medialane.",
   alternates: canonical("/claim"),
   openGraph: {
     title: "Claims & Drops — Medialane",
-    description: "Claim your Genesis NFT, import your Starknet collection, or reserve your creator username on Medialane.",
+    description: "Claim the Genesis NFT, import a Starknet collection, or reserve a creator username on Medialane.",
     type: "website",
     url: "/claim",
   },

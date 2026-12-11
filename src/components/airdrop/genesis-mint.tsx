@@ -45,16 +45,16 @@ type MintPhase = "idle" | "ready" | "minting" | "success" | "error";
 const COPY = {
   en: {
     connect: "Join the airdrop",
-    claim: "Claim my spot",
+    claim: "Claim a spot",
     minting: "Claiming…",
-    success: "You're in!",
+    success: "Participation confirmed",
     retry: "Try again",
   },
   br: {
     connect: "Participar do airdrop",
-    claim: "Ativar minha participação",
+    claim: "Garantir uma vaga",
     minting: "Ativando…",
-    success: "Participação confirmada!",
+    success: "Participação confirmada",
     retry: "Tentar novamente",
   },
 };

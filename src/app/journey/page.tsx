@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JourneyContent } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
-const title = "Your Journey";
+const title = "Journey";
 const description = "How levels and badges work on Medialane.";
 
 export const metadata: Metadata = {

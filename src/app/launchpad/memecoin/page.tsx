@@ -6,7 +6,7 @@ import { PageAside } from "@medialane/ui/page-aside";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Existing Memecoin";
-const description = "Link a coin you already launched to your creator profile.";
+const description = "Link an already launched coin to a creator profile.";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +21,7 @@ export default function MemecoinClaimPage() {
       gated={false}
       icon={<Coins className="h-4 w-4 text-white" />}
       title="Existing Memecoin"
-      subtitle="Connect a memecoin you've already launched to your creator profile."
+      subtitle="Connect an already launched memecoin to a creator profile."
       aside={<PageAside kind="claimMemecoin" />}
     >
       <ClaimCoinPanel />

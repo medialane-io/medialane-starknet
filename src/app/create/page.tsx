@@ -20,7 +20,7 @@ import { cn, IconTile } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Creator Studio";
-const description = "Turn your work into drops, editions, tickets and memberships, each with a license you set.";
+const description = "Turn creative work into drops, editions, tickets and memberships, each with a license set by the creator.";
 
 export const metadata: Metadata = {
   title,
@@ -68,7 +68,7 @@ const FEATURES = [
   {
     icon: Lock,
     title: "Onchain Sovereignty",
-    body: "Self-custodied assets you control.",
+    body: "Self-custodied assets the owner controls.",
     border: "border-indigo-500/20",
     bg: "bg-indigo-500/5",
   },
@@ -115,7 +115,7 @@ const ACTIONS = [
     icon: ImagePlus,
     label: "Create Single NFT",
     description:
-      "Create an immutable NFT with licensing for your content.",
+      "Create an immutable NFT with licensing for the content.",
     ring: "hover:ring-violet-500/30",
   },
   {
@@ -123,7 +123,7 @@ const ACTIONS = [
     icon: Layers,
     label: "Create NFT Collection",
     description:
-      "Create an onchain collection you own for a series, project or catalog.",
+      "Create an onchain collection owned by its creator, for a series, project or catalog.",
     ring: "hover:ring-blue-500/30",
   },
 ] as const;
@@ -147,7 +147,7 @@ export default function CreatePage() {
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-lg">
-            Unique monetization services — global, and truly yours on Starknet.
+            Unique monetization services — global, and self-custodied on Starknet.
           </p>
         </div>
 
@@ -213,7 +213,7 @@ export default function CreatePage() {
             {[
               { value: "181", label: "Countries protected" },
               { value: "Zero fees", label: "to mint & sell" },
-              { value: "Direct", label: "to your wallet" },
+              { value: "Direct", label: "to the owner's wallet" },
               { value: "Programmable", label: "royalties & licensing" },
             ].map(({ value, label }) => (
               <div key={label} className="text-center space-y-1">

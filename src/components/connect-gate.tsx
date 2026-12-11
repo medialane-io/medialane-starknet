@@ -23,8 +23,8 @@ export function ConnectGate({ children, title, subtitle }: ConnectGateProps) {
     return (
       <PageState
         icon={Wallet}
-        title={title ?? "Connect your wallet"}
-        description={subtitle ?? "Connect your wallet to continue."}
+        title={title ?? "Connect a wallet"}
+        description={subtitle ?? "Connect a wallet to continue."}
       >
         <div className="flex justify-center">
           <ConnectWallet trigger={<ActionButton solid big className="w-full max-w-xs">Connect wallet</ActionButton>} />

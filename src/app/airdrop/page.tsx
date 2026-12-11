@@ -17,12 +17,12 @@ import { IconTile } from "@medialane/ui";
 export const metadata: Metadata = {
   title: "Creator's Airdrop",
   description:
-    "Earn XP when you create and trade, and share in the Creator Fund until July 2027.",
+    "Earn XP by creating and trading, and share in the Creator Fund until July 2027.",
   alternates: canonical("/airdrop"),
   openGraph: {
     title: "Creator's Airdrop | Medialane",
     description:
-      "Earn XP when you create and trade, and share in the Creator Fund until July 2027.",
+      "Earn XP by creating and trading, and share in the Creator Fund until July 2027.",
     url: "/airdrop",
     type: "website",
   },
@@ -72,7 +72,7 @@ export default function AirdropPage() {
                   </span>
                 </h1>
                 <p className="text-base lg:text-lg text-muted-foreground leading-relaxed">
-                  Join the Creator&apos;s Airdrop to earn XP toward the Creator&apos;s Fund. Connect your wallet to get started.
+                  Join the Creator&apos;s Airdrop to earn XP toward the Creator&apos;s Fund. Connect a wallet to get started.
                 </p>
                 <AirdropClaim storageKey="ml_airdrop" locale="en" />
               </div>
@@ -86,11 +86,11 @@ export default function AirdropPage() {
 
           <section className="py-10 border-t border-border/30 space-y-6">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1">How you earn</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1">Earning XP</p>
               <h2 className="text-2xl sm:text-3xl font-black">Every real interaction earns XP</h2>
               <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                Your total XP relative to everyone else&apos;s decides your share of each
-                distribution. Connecting your wallet is enough to be included; everything below
+                Each participant&apos;s total XP relative to everyone else&apos;s decides their share of each
+                distribution. Connecting a wallet is enough to be included; everything below
                 adds to the same running total.
               </p>
             </div>
@@ -150,7 +150,7 @@ export default function AirdropPage() {
                 </div>
 
                 <div className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-destructive/70">What gets you removed</p>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-destructive/70">Disqualification</p>
                   <div className="space-y-2">
                     {[
                       "Automated bots or duplicate registrations.",
