@@ -3,7 +3,7 @@ import { CollectionsPage } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Collections";
-const description = "Explore creator collections and the license of each work.";
+const description = "Explore creator collections. Each work carries its license, with authorship protected under international law.";
 
 export const metadata: Metadata = {
   title,

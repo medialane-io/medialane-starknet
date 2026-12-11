@@ -99,7 +99,7 @@ export default function SettingsContent() {
   const headerProps = {
     icon: <SettingsIcon className="h-4 w-4 text-white" />,
     title: "Profile Settings",
-    subtitle: "The public creator profile.",
+    subtitle: "Manage the public creator identity.",
   };
 
   if (profileLoading || (walletAddress && !profile && profileLoading !== false)) {
@@ -156,7 +156,7 @@ export default function SettingsContent() {
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-foreground">Verify the username status</p>
                   <p className="text-sm text-muted-foreground mt-0.5">
-                    Sign a message with the wallet to check for an existing username.
+                    Sign a message with the wallet to check whether a username already exists.
                   </p>
                   <VerifyWithWalletButton className="mt-3" />
                 </div>
@@ -194,7 +194,7 @@ export default function SettingsContent() {
                     </Badge>
                   </div>
                   <p className="text-sm text-muted-foreground mt-0.5">
-                    <span className="tabular-nums font-medium text-foreground">@{claim.username}</span> is awaiting DAO review. An email arrives once it is processed.
+                    <span className="tabular-nums font-medium text-foreground">@{claim.username}</span> is awaiting DAO review. A notification email follows once processed.
                   </p>
                 </div>
               </div>
@@ -246,7 +246,7 @@ export default function SettingsContent() {
                 value={form.bio}
                 onChange={(e) => edit({ bio: e.target.value })}
                 rows={3}
-                placeholder="A short bio…"
+                placeholder="Tell the world about the creator and the work…"
               />
             </div>
           </div>
@@ -277,7 +277,7 @@ export default function SettingsContent() {
         <div className="space-y-4">
           <div>
             <h3 className="text-sm font-semibold text-foreground">Links</h3>
-            <p className="text-xs text-muted-foreground mt-0.5">Links</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Web presence</p>
           </div>
           <div className="border-t border-border pt-4 space-y-4">
             {field("websiteUrl", "Website", "https://…")}

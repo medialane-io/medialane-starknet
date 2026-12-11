@@ -3,7 +3,7 @@ import { CoinsExplorer } from "@/components/coins/coins-explorer";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Coins";
-const description = "Buy and trade creator coins to support creators directly.";
+const description = "Buy and trade creator coins to support creators.";
 
 export const metadata: Metadata = {
   title,

@@ -34,7 +34,7 @@ export default function CoinSettingsPage({ params }: Props) {
   if (!isLoading && coin && !isCreator) {
     return (
       <div className="py-8">
-        <p className="text-muted-foreground">Only the coin's creator can edit it.</p>
+        <p className="text-muted-foreground">No permission to edit this coin.</p>
       </div>
     );
   }
@@ -67,7 +67,7 @@ export default function CoinSettingsPage({ params }: Props) {
       <div className="space-y-4">
         <div>
           <h3 className="text-sm font-semibold text-foreground">Description</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">A short description of the coin.</p>
+          <p className="text-xs text-muted-foreground mt-0.5">Tell people about the coin.</p>
         </div>
         <div className="border-t border-border pt-4 space-y-1.5">
           <Label htmlFor="description">Description</Label>

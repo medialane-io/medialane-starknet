@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: canonical("/claim/collection-name"),
   openGraph: {
     title: "Collection Address — Medialane",
-    description: "A short link for a collection, easy to share.",
+    description: "Give a collection a short, memorable link that's easy to share.",
     type: "website",
     url: "/claim/collection-name",
   },
@@ -23,7 +23,7 @@ export default function ClaimCollectionNamePage() {
     <ClaimRouteShell
       icon={<Link2 className="h-4 w-4 text-white" />}
       title="Collection Address"
-      subtitle="A short link for a collection, easy to share."
+      subtitle="Give a collection a short, memorable link that's easy to share."
       aside={<PageAside kind="claimCollectionName" />}
     >
       <CollectionNameClaim />

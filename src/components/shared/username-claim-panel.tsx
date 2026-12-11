@@ -59,7 +59,7 @@ export function UsernameClaimPanel({ bare = false }: { bare?: boolean } = {}) {
           </div>
         )}
         <p className="text-sm text-muted-foreground">
-          Sign a message with the wallet to check for an existing username.
+          Sign a message with the wallet to check whether a username already exists.
         </p>
         <VerifyWithWalletButton disabled={!walletAddress} />
       </div>

@@ -41,6 +41,7 @@ export function ClaimPageClient() {
               <h2 className="text-xl font-bold">Genesis NFT</h2>
               <p className="text-sm text-muted-foreground mt-1">
                 The Medialane Genesis NFT is the first collection minted on the Medialane launchpad.
+                Holders get early access, governance rights, and exclusive creator perks.
               </p>
             </div>
           </div>
@@ -59,7 +60,7 @@ export function ClaimPageClient() {
       </section>
 
       <section className="space-y-8">
-        <SectionDivider label="Creator page" />
+        <SectionDivider label="Claim a creator page" />
         <div className="space-y-6">
           <SectionHeading
             title="Username"
@@ -81,7 +82,7 @@ export function ClaimPageClient() {
         <div className="space-y-6">
           <SectionHeading
             title="Branded Drop Page"
-            subtitle="Each collection deployed on Medialane has its own branded, shareable page."
+            subtitle="Every collection deployed on Medialane gets a fully branded, shareable page — no setup required."
           />
           <div className="rounded-2xl border border-border bg-card p-5 sm:p-8 space-y-5">
 
@@ -107,7 +108,7 @@ export function ClaimPageClient() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold">One shareable link</p>
-                  <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">One link for the whole collection.</p>
+                  <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">Share the collection.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -115,8 +116,8 @@ export function ClaimPageClient() {
                   <ShieldCheck />
                 </IconTile>
                 <div>
-                  <p className="text-sm font-semibold">On Starknet</p>
-                  <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">Recorded on a public blockchain.</p>
+                  <p className="text-sm font-semibold">Always accessible</p>
+                  <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">Permanent on Starknet.</p>
                 </div>
               </div>
             </div>

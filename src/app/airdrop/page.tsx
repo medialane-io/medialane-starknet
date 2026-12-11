@@ -17,12 +17,12 @@ import { IconTile } from "@medialane/ui";
 export const metadata: Metadata = {
   title: "Creator's Airdrop",
   description:
-    "Creating and trading earn XP, which shares in the Creator Fund until July 2027.",
+    "Earn XP by creating and trading, and share in the Creator Fund until July 2027.",
   alternates: canonical("/airdrop"),
   openGraph: {
     title: "Creator's Airdrop | Medialane",
     description:
-      "Creating and trading earn XP, which shares in the Creator Fund until July 2027.",
+      "Earn XP by creating and trading, and share in the Creator Fund until July 2027.",
     url: "/airdrop",
     type: "website",
   },
@@ -72,7 +72,7 @@ export default function AirdropPage() {
                   </span>
                 </h1>
                 <p className="text-base lg:text-lg text-muted-foreground leading-relaxed">
-                  The Creator&apos;s Airdrop turns XP into a share of the Creator&apos;s Fund. Connecting a wallet registers participation.
+                  Join the Creator&apos;s Airdrop to earn XP toward the Creator&apos;s Fund. Connect a wallet to get started.
                 </p>
                 <AirdropClaim storageKey="ml_airdrop" locale="en" />
               </div>
@@ -87,10 +87,11 @@ export default function AirdropPage() {
           <section className="py-10 border-t border-border/30 space-y-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1">Earning XP</p>
-              <h2 className="text-2xl sm:text-3xl font-black">XP from creating and trading</h2>
+              <h2 className="text-2xl sm:text-3xl font-black">Every real interaction earns XP</h2>
               <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                Each participant&apos;s share of a distribution follows their XP relative to the total.
-                A connected wallet is included, and every action below adds to the same running total.
+                Each participant&apos;s total XP relative to everyone else&apos;s decides their share of each
+                distribution. Connecting a wallet is enough to be included; everything below
+                adds to the same running total.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -132,11 +133,11 @@ export default function AirdropPage() {
                 </div>
 
                 <div className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Eligibility</p>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Who can join</p>
                   <div className="space-y-2">
                     {[
-                      "Any connected Starknet wallet.",
-                      "Joining is free.",
+                      "Anyone who creates a free Medialane account.",
+                      "Open to everyone.",
                     ].map((text) => (
                       <div key={text} className="flex items-start gap-3">
                         <div className="h-5 w-5 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0 mt-0.5">
@@ -176,7 +177,7 @@ export default function AirdropPage() {
                   <p>Participation does not guarantee any financial return. Fund distributions, if any occur, may take the form of platform credits, digital assets, or other community resources.</p>
                   <p>The participation record is a digital record of community membership. It has no inherent monetary value and is not a financial instrument.</p>
                   <p>
-                    Participation means agreement to the{" "}
+                    By participating you agree to the{" "}
                     <a href="https://docs.medialane.io/guidelines/campaign-terms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground transition-colors">Campaign Terms</a>
                     {" "}and{" "}
                     <a href="https://docs.medialane.io/guidelines/terms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground transition-colors">Terms of Service</a>.

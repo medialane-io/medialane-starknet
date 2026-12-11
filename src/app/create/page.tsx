@@ -20,7 +20,7 @@ import { cn, IconTile } from "@medialane/ui";
 import { canonical, buildSocialMetadata } from "@/lib/seo";
 
 const title = "Creator Studio";
-const description = "Turn creative work into drops, editions, tickets and memberships, each with its own license.";
+const description = "Turn creative work into drops, editions, tickets and memberships, each with a license set by the creator.";
 
 export const metadata: Metadata = {
   title,
@@ -40,20 +40,20 @@ const FEATURES = [
   {
     icon: Rocket,
     title: "Creator Launchpad",
-    body: "Launch collections and assets from the Launchpad.",
+    body: "Launch collections and assets in a few clicks.",
     border: "border-violet-500/20",
     bg: "bg-violet-500/5",
   },
   {
     icon: Store,
     title: "NFT Marketplace",
-    body: "Creators receive a royalty on marketplace resales.",
+    body: "Earn royalties on every resale.",
     border: "border-blue-500/20",
     bg: "bg-blue-500/5",
   },
   {
     icon: Fingerprint,
-    title: "Provenance",
+    title: "Immutable Provenance",
     body: "Timestamped proof of ownership.",
     border: "border-emerald-500/20",
     bg: "bg-emerald-500/5",
@@ -61,14 +61,14 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: "Censorship Resistance",
-    body: "Records stay on a public blockchain.",
+    body: "Content stays onchain for good.",
     border: "border-rose-500/20",
     bg: "bg-rose-500/5",
   },
   {
     icon: Lock,
-    title: "Self-custody",
-    body: "Assets stay in the owner's wallet.",
+    title: "Onchain Sovereignty",
+    body: "Self-custodied assets the owner controls.",
     border: "border-indigo-500/20",
     bg: "bg-indigo-500/5",
   },
@@ -95,7 +95,7 @@ const FEATURES = [
   },
   {
     icon: Cpu,
-    title: "Readable terms",
+    title: "Onchain Composability",
     body: "Apps and AI can read IP permissions onchain.",
     border: "border-teal-500/20",
     bg: "bg-teal-500/5",
@@ -115,7 +115,7 @@ const ACTIONS = [
     icon: ImagePlus,
     label: "Create Single NFT",
     description:
-      "Create an NFT with a license for the work.",
+      "Create an immutable NFT with licensing for the content.",
     ring: "hover:ring-violet-500/30",
   },
   {
@@ -147,7 +147,7 @@ export default function CreatePage() {
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-lg">
-            Assets with licensing and sales, held in the creator&apos;s own wallet on Starknet.
+            Unique monetization services — global, and self-custodied on Starknet.
           </p>
         </div>
 
@@ -212,8 +212,8 @@ export default function CreatePage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-8">
             {[
               { value: "181", label: "Countries protected" },
-              { value: "1%", label: "platform fee" },
-              { value: "Direct", label: "to the seller's wallet" },
+              { value: "Zero fees", label: "to mint & sell" },
+              { value: "Direct", label: "to the owner's wallet" },
               { value: "Programmable", label: "royalties & licensing" },
             ].map(({ value, label }) => (
               <div key={label} className="text-center space-y-1">

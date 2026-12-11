@@ -79,7 +79,7 @@ export function ConnectDialog() {
         <DialogHeader>
           <DialogTitle>Connect Wallet</DialogTitle>
           <DialogDescription>
-            A wallet connects to Medialane directly, without an account or email.
+            Choose how to connect to Medialane. No account or email needed.
           </DialogDescription>
         </DialogHeader>
 
