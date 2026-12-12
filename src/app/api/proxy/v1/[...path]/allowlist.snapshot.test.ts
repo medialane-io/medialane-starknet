@@ -30,7 +30,7 @@ test("the proxy allows exactly these routes", () => {
       "^drops\\/[^/]+\\/mints$",
       "^drops\\/[^/]+\\/state$",
       "^intents\\/[^/]+$",
-      "^metadata\\/(signed-url|resolve)$",
+      "^metadata\\/signed-url$",
       "^orders$",
       "^orders\\/[^/]+$",
       "^orders\\/counter-offers$",
