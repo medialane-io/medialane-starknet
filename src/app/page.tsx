@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   ...buildSocialMetadata({ title, description, imageAlt: "Medialane" }),
 };
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function Page() {
   const featured = await fetchFeaturedCollections(3);
