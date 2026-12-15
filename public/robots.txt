@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Allow: /api/proxy/v1/
-Allow: /api/img
 Disallow: /api/
 Disallow: /admin/
 Disallow: /portfolio/
