@@ -6,9 +6,8 @@ test("resolveImage routes known IPFS gateway URLs to Pinata's public gateway dir
   expect(result.startsWith("https://gateway.pinata.cloud/ipfs/abc123")).toBe(true);
 });
 
-test("resolveImage routes unrecognized https URLs through the generic image proxy", () => {
-  const result = resolveImage("https://example.com/some-image.png");
-  expect(result).toBe("/api/img?url=" + encodeURIComponent("https://example.com/some-image.png"));
+test("resolveImage loads other https URLs from their own address", () => {
+  expect(resolveImage("https://example.com/some-image.png")).toBe("https://example.com/some-image.png");
 });
 
 test("resolveImage passes data:image/* URIs through unchanged", () => {
