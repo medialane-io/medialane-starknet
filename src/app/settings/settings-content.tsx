@@ -2,7 +2,6 @@
 
 import { ProfileLivePreview, type ProfileForm } from "@/components/settings/profile-live-preview";
 import { PortfolioSnapshot, RewardsSnapshot } from "@medialane/ui";
-import { useState } from "react";
 import { useWallet } from "@/hooks/use-wallet";
 import { useCreatorProfile, useUserOrders, useCollectionsByOwner, useTokensByOwner, AssetPicker, ServiceFormShell, type OwnedAsset, cn } from "@medialane/ui";
 import { useMyUsernameClaim } from "@medialane/ui";
@@ -12,7 +11,6 @@ import { useDraft } from "@/hooks/use-draft";
 import { useSave } from "@/hooks/use-save";
 import { UsernameInput } from "@/components/shared/username-input";
 import { VerifyWithWalletButton } from "@/components/shared/verify-with-wallet-button";
-import { FastMint } from "@/components/launchpad/fast-mint";
 import { useAccountSession } from "@/components/wallet-session-sync";
 import { getMedialaneClient } from "@/lib/medialane-client";
 import { Button } from "@medialane/ui/button";
@@ -48,7 +46,6 @@ export default function SettingsContent() {
     image: resolveImage(t.metadata?.image),
   }));
   const activeListings = orders.filter((o) => o.status === "ACTIVE" && o.offer.itemType !== "ERC20");
-  const [fastMintOpen, setFastMintOpen] = useState(false);
   const { saving, message: saveMessage, setMessage: setSaveMessage, save } = useSave();
   const { draft: form, edit } = useDraft<ProfileForm>({
     name: profile?.name ?? "",
@@ -268,7 +265,6 @@ export default function SettingsContent() {
                 isLoading={assetsLoading}
                 selected={ownedAssets.find((a) => a.image === form.avatarImage) ?? null}
                 onSelect={(asset) => edit({ avatarImage: asset.image ?? "" })}
-                onMintClick={() => setFastMintOpen(true)}
               />
             </div>
           </div>
@@ -294,17 +290,6 @@ export default function SettingsContent() {
           <div className="mt-2"><InlineNote message={saveMessage} /></div>
         </div>
       </div>
-
-      <FastMint
-        presentation="dialog"
-        open={fastMintOpen}
-        onClose={() => setFastMintOpen(false)}
-        mediaKindLock="image"
-        onMinted={(asset) => {
-          edit({ avatarImage: asset.image ?? "" });
-          setFastMintOpen(false);
-        }}
-      />
     </ServiceFormShell>
   );
 }
