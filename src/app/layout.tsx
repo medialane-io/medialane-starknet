@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Urbanist } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { Providers } from "./providers";
 import { JsonLd } from "@medialane/ui/json-ld";
 import { APP_URL, defaultRobots } from "@/lib/seo";
@@ -101,8 +100,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
       </head>
       <body className={`${inter.className} ${urbanist.variable}`}>
-
-        <GoogleAnalytics gaId="AW-18112836088" />
         <JsonLd data={siteJsonLd} />
         <Providers>{children}</Providers>
       </body>
