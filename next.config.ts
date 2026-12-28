@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import type { NextConfig } from "next";
 import { securityHeaders } from "@medialane/ui/utils/security-headers";
 
@@ -8,6 +9,12 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@cartridge/connector", "@cartridge/controller"],
   images: {
     unoptimized: true,
+  },
+  webpack: (config) => {
+    // Next caches which file each @medialane/ui export lives in and never rechecks it,
+    // so the build cache has to be tied to the installed version.
+    config.cache.buildDependencies.medialaneUi = [resolve("node_modules/@medialane/ui/package.json")];
+    return config;
   },
   async redirects() {
     return [
