@@ -3,11 +3,11 @@
 import { InlineNote } from "@/components/shared/inline-note";
 import { use } from "react";
 import { normalizeAddress } from "@medialane/sdk";
-import { ImageUploadField, SectionHeading, useImageUpload } from "@medialane/ui";
+import { ImageUploadField, SectionHeading, useCoin, useImageUpload } from "@medialane/ui";
 import { useWallet } from "@/hooks/use-wallet";
 import { useDraft } from "@/hooks/use-draft";
 import { useSave } from "@/hooks/use-save";
-import { useCoin, updateCoinProfile } from "@/hooks/use-coins";
+import { getMedialaneClient } from "@/lib/medialane-client";
 import { Button } from "@medialane/ui/button";
 import { Label } from "@medialane/ui/label";
 import { Textarea } from "@medialane/ui/textarea";
@@ -42,7 +42,7 @@ export default function CoinSettingsPage({ params }: Props) {
   async function handleSave() {
     if (!upload.confirm()) return;
     await save("Coin profile updated.", async () => {
-      await updateCoinProfile(contract, { image, description: description || null });
+      await getMedialaneClient().api.coins.updateProfile(contract, { image, description: description || null });
       await mutate();
     });
   }

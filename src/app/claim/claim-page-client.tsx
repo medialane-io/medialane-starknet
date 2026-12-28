@@ -4,9 +4,8 @@ import Link from "@medialane/ui/link";
 import { Package, Globe, Share2, ShieldCheck, Palette, ArrowRight } from "lucide-react";
 import { Button } from "@medialane/ui/button";
 import { WalletGate } from "@/components/claim/wallet-gate";
-import { AddToMedialane } from "@medialane/ui";
-import { UsernameClaimPanel } from "@/components/shared/username-claim-panel";
-import { BackButton, IconTile, PageContainer, PageHeader, SectionHeading } from "@medialane/ui";
+import { VerifyWithWalletButton } from "@/components/shared/verify-with-wallet-button";
+import { AddToMedialane, BackButton, IconTile, PageContainer, PageHeader, SectionHeading, UsernameClaimSection } from "@medialane/ui";
 
 function SectionDivider({ label }: { label: string }) {
   return (
@@ -72,7 +71,7 @@ export function ClaimPageClient() {
             }
           />
           <WalletGate>
-            <UsernameClaimPanel />
+            <UsernameClaimSection signIn={<VerifyWithWalletButton />} />
           </WalletGate>
         </div>
       </section>

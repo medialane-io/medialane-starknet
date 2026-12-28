@@ -4,7 +4,7 @@ import { fetchCollectionMeta, ipfsToHttpServer } from "@/lib/api-server";
 import { canonical, buildBreadcrumbJsonLd, buildProductJsonLd, buildSocialMetadata, NOT_IN_SEARCH } from "@/lib/seo";
 import { chainFromSlug, coinHref } from "@/lib/routes";
 import { JsonLd } from "@medialane/ui/json-ld";
-import CollectionPageClient from "@/app/collections/[chain]/[contract]/collection-page-client";
+import { CoinPageClient } from "@/components/coins/coin-page-client";
 
 interface Props {
   params: Promise<{ chain: string; address: string }>;
@@ -57,7 +57,7 @@ export default async function CoinDetailPage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <CollectionPageClient />
+      <CoinPageClient address={address} />
     </>
   );
 }

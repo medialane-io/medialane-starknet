@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { AtSign } from "lucide-react";
 import { canonical } from "@/lib/seo";
 import { ClaimRouteShell } from "@/components/claim/claim-route-shell";
-import { UsernameClaimPanel } from "@/components/shared/username-claim-panel";
+import { UsernameClaimSection } from "@medialane/ui";
+import { VerifyWithWalletButton } from "@/components/shared/verify-with-wallet-button";
 import { PageAside } from "@medialane/ui/page-aside";
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ export default function ClaimUsernamePage() {
       subtitle="Reserve a creator URL at medialane.io/creator/name."
       aside={<PageAside kind="claimUsername" />}
     >
-      <UsernameClaimPanel bare />
+      <UsernameClaimSection signIn={<VerifyWithWalletButton />} />
     </ClaimRouteShell>
   );
 }

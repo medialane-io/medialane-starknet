@@ -1,10 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { CoinRow, CoinRowSkeleton, COIN_GRID, coinKind, coinServiceIds, emptyMessages, type CoinCollectionLike, cn } from "@medialane/ui";
-import { useCoins as useCoinsData } from "@/hooks/use-coins";
-import { useCoinPriceAdapter } from "./use-coin-price-adapter";
-import { coinHref } from "@/lib/routes";
+import { CoinRow, CoinRowSkeleton, COIN_GRID, coinKind, coinServiceIds, emptyMessages, type CoinCollectionLike, cn, useCoins } from "@medialane/ui";
 
 type CoinFilter = "all" | "memecoin";
 
@@ -18,7 +15,7 @@ export function CoinsScanList({ query }: { query: string }) {
 
   const service = filter === "all" ? undefined : coinServiceIds(filter)[0];
 
-  const { coins, isLoading } = useCoinsData({ service });
+  const { coins, isLoading } = useCoins({ service });
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -77,8 +74,6 @@ export function CoinsScanList({ query }: { query: string }) {
             <CoinRow
               key={`${c.chain}-${c.contractAddress}`}
               collection={c}
-              usePrice={useCoinPriceAdapter}
-              href={coinHref("STARKNET", c.contractAddress)}
               showKind={showKind}
             />
           ))
