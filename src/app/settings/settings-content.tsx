@@ -1,27 +1,19 @@
 "use client";
 
-import { ProfileLivePreview, type ProfileForm } from "@/components/settings/profile-live-preview";
-import { PortfolioSnapshot, RewardsSnapshot } from "@medialane/ui";
 import { useWallet } from "@/hooks/use-wallet";
-import { useCreatorProfile, useUserOrders, useCollectionsByOwner, useTokensByOwner, AssetPicker, ServiceFormShell, type OwnedAsset, cn } from "@medialane/ui";
-import { useMyUsernameClaim } from "@medialane/ui";
-import { useUsernameClaimForm } from "@/hooks/use-username-claim-form";
+import { useCreatorProfile, useUserOrders, useCollectionsByOwner, useTokensByOwner, AssetPicker, ServiceFormShell, type OwnedAsset, PortfolioSnapshot, ProfilePreview, RewardsSnapshot, UsernameClaimSection, useMyUsernameClaim, type ProfileForm } from "@medialane/ui";
 import { InlineNote } from "@/components/shared/inline-note";
 import { useDraft } from "@/hooks/use-draft";
 import { useSave } from "@/hooks/use-save";
-import { UsernameInput } from "@/components/shared/username-input";
 import { VerifyWithWalletButton } from "@/components/shared/verify-with-wallet-button";
-import { useAccountSession } from "@/components/wallet-session-sync";
 import { getMedialaneClient } from "@/lib/medialane-client";
 import { Button } from "@medialane/ui/button";
 import { Input } from "@medialane/ui/input";
 import { Label } from "@medialane/ui/label";
 import { Textarea } from "@medialane/ui/textarea";
-import { Badge } from "@medialane/ui/badge";
 import { Skeleton } from "@medialane/ui/skeleton";
-import { AtSign, CheckCircle2, Clock, XCircle, Loader2, Settings as SettingsIcon } from "lucide-react";
+import { AtSign, Loader2, Settings as SettingsIcon } from "lucide-react";
 import { resolveImage } from "@/lib/utils";
-import { profileHref } from "@/lib/routes";
 
 const URL_FIELDS = ["websiteUrl", "twitterUrl", "discordUrl", "telegramUrl"] as const;
 
@@ -30,12 +22,9 @@ const isValidUrl = (v: string) =>
 
 export default function SettingsContent() {
   const { address: walletAddress } = useWallet();
-  const { session: accountSession } = useAccountSession();
   const { profile, isLoading: profileLoading, mutate } = useCreatorProfile(walletAddress ?? undefined);
-  const { username: approvedUsername, claim } = useMyUsernameClaim();
-  const usernameForm = useUsernameClaimForm();
+  const { username } = useMyUsernameClaim();
 
-  const usernameVerified = !!accountSession;
   const { tokens: ownedTokens, isLoading: assetsLoading } = useTokensByOwner(walletAddress ?? null, 1, 100);
   const { orders } = useUserOrders(walletAddress ?? null);
   const { collections } = useCollectionsByOwner(walletAddress ?? null);
@@ -118,11 +107,7 @@ export default function SettingsContent() {
       {...headerProps}
       aside={
         <div className="space-y-4">
-          <ProfileLivePreview
-            form={form}
-            approvedUsername={approvedUsername}
-            walletAddress={walletAddress}
-          />
+          <ProfilePreview form={form} username={username} walletAddress={walletAddress} />
           <PortfolioSnapshot
             assets={ownedAssets.length}
             listings={activeListings.length}
@@ -145,87 +130,8 @@ export default function SettingsContent() {
             </p>
           </div>
 
-          <div className="border-t border-border pt-4 space-y-3">
-
-            {!usernameVerified && !approvedUsername && (
-              <div className="rounded-xl border border-border bg-muted/20 p-4 flex items-start gap-3">
-                <AtSign className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-foreground">Verify the username status</p>
-                  <p className="text-sm text-muted-foreground mt-0.5">
-                    Sign a message with the wallet to check whether a username already exists.
-                  </p>
-                  <VerifyWithWalletButton className="mt-3" />
-                </div>
-              </div>
-            )}
-
-            {approvedUsername && (
-              <div className={cn(
-                "rounded-xl border border-green-500/40 bg-green-500/5 p-4 flex items-start gap-3"
-              )}>
-                <CheckCircle2 className="h-4 w-4 text-green-600 dark:text-green-500 mt-0.5 shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-foreground">Username active</p>
-                  <p className="text-sm text-muted-foreground mt-0.5">
-                    The profile is live at{" "}
-                    <a
-                      href={profileHref({ username: approvedUsername })}
-                      className="tabular-nums font-medium text-primary hover:underline"
-                    >
-                      medialane.io/creator/{approvedUsername}
-                    </a>
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {!approvedUsername && claim?.status === "PENDING" && (
-              <div className="rounded-xl border border-yellow-500/30 bg-yellow-500/5 p-4 flex items-start gap-3">
-                <Clock className="h-4 w-4 text-yellow-600 dark:text-yellow-400 mt-0.5 shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-sm font-medium text-foreground">Claim under review</p>
-                    <Badge variant="soft" className="border-yellow-500/40 text-yellow-700 dark:text-yellow-400 bg-yellow-500/10 text-2xs">
-                      Pending
-                    </Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-0.5">
-                    <span className="tabular-nums font-medium text-foreground">@{claim.username}</span> is awaiting DAO review. A notification email follows once processed.
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {!approvedUsername && claim?.status === "REJECTED" && (
-              <div className="space-y-4">
-                <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 flex items-start gap-3">
-                  <XCircle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-foreground">Claim rejected</p>
-                    <p className="text-sm text-muted-foreground mt-0.5">
-                      <span className="tabular-nums text-foreground">@{claim.username}</span> was not approved.
-                      {claim.adminNotes && <span className="ml-1 italic">&ldquo;{claim.adminNotes}&rdquo;</span>}
-                    </p>
-                    <p className="text-sm text-muted-foreground mt-1">A new claim can be submitted below.</p>
-                  </div>
-                </div>
-                <UsernameInput form={usernameForm} disabled={!walletAddress} />
-                <InlineNote message={usernameForm.message} />
-              </div>
-            )}
-
-            {usernameVerified && !approvedUsername && !claim && (
-              <div className="space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  Get a shareable URL like{" "}
-                  <span className="tabular-nums text-foreground">medialane.io/creator/yourname</span>.
-                  Claims are reviewed by the Medialane DAO team to prevent impersonation.
-                </p>
-                <UsernameInput form={usernameForm} disabled={!walletAddress} />
-                <InlineNote message={usernameForm.message} />
-              </div>
-            )}
+          <div className="border-t border-border pt-4">
+            <UsernameClaimSection signIn={<VerifyWithWalletButton />} />
           </div>
         </div>
 

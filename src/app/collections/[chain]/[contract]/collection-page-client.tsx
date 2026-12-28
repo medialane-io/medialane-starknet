@@ -1,25 +1,19 @@
 "use client";
 
+import { CoinPage, CollectionPage, useCoin, useCollection, type CollectionPageSlots } from "@medialane/ui";
 import { useParams } from "next/navigation";
-import { CollectionPage, useCollection, type CollectionPageSlots } from "@medialane/ui";
-import { useCoin } from "@/hooks/use-coins";
 import { CollectionServiceAction } from "@/components/services/collection-service-action";
-import { CoinPageClient, CoinPageSkeleton } from "./coin-page-client";
-
+import { coinSettingsHref } from "@/lib/routes";
 
 const SLOTS: CollectionPageSlots = {
   ServiceAction: CollectionServiceAction,
 };
 
 export default function CollectionPageClient() {
-  const params = useParams<{ contract?: string; address?: string }>();
-  const contract = params.contract ?? params.address ?? "";
-  const isCoinRoute = params.address != null;
-  const { collection, isLoading } = useCollection(isCoinRoute ? null : contract);
-  const tryCoin = isCoinRoute || (!isLoading && !collection);
-  const { coin, isLoading: coinLoading } = useCoin(tryCoin ? contract : null);
+  const { contract } = useParams<{ contract: string }>();
+  const { notFound } = useCollection(contract);
+  const { coin } = useCoin(notFound ? contract : null);
 
-  if (coin) return <CoinPageClient coin={coin} />;
-  if (tryCoin && coinLoading) return <CoinPageSkeleton />;
+  if (coin) return <CoinPage address={contract} settingsHref={coinSettingsHref} />;
   return <CollectionPage contract={contract} slots={SLOTS} />;
 }

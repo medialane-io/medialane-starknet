@@ -1,26 +1,10 @@
 "use client";
 
 import { useWallet } from "@/hooks/use-wallet";
-import { useCoinsByCreator } from "@/hooks/use-coins";
-import { CoinRow, CoinRowSkeleton } from "@/components/shared/coin-row";
-import { COIN_GRID, SectionHeading, cn } from "@medialane/ui";
+import { coinSettingsHref } from "@/lib/routes";
+import { COIN_GRID, CoinRow, CoinRowSkeleton, SectionHeading, cn, useCoinsByCreator } from "@medialane/ui";
 import { EmptyOrError } from "@medialane/ui/empty-or-error";
 import { Coins } from "lucide-react";
-import type { CoinCollectionLike } from "@medialane/ui";
-import type { ApiCoin } from "@medialane/sdk";
-
-function toCoinLike(coin: ApiCoin): CoinCollectionLike {
-  return {
-    contractAddress: coin.contractAddress,
-    chain: coin.chain,
-    name: coin.name,
-    symbol: coin.symbol,
-    image: coin.image,
-    service: coin.service,
-    totalSupply: coin.totalSupply,
-    decimals: coin.decimals,
-  };
-}
 
 export default function PortfolioCoinsPage() {
   const { address: walletAddress } = useWallet();
@@ -48,11 +32,7 @@ export default function PortfolioCoinsPage() {
           {isLoading
             ? Array.from({ length: 4 }).map((_, i) => <CoinRowSkeleton key={i} />)
             : coins.map((coin) => (
-                <CoinRow
-                  key={coin.contractAddress}
-                  collection={toCoinLike(coin)}
-                  href={`/portfolio/coins/${coin.contractAddress}/settings`}
-                />
+                <CoinRow key={coin.contractAddress} collection={coin} href={coinSettingsHref(coin.contractAddress)} />
               ))}
         </div>
       </EmptyOrError>
