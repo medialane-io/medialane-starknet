@@ -33,7 +33,7 @@ const FEATURES = [
   {
     icon: Zap,
     title: "Simple sign-in",
-    body: "Sign in with Google.",
+    body: "Connect a wallet to start.",
     border: "border-yellow-500/20",
     bg: "bg-yellow-500/5",
   },
@@ -103,7 +103,7 @@ const FEATURES = [
   {
     icon: Unlink,
     title: "Claim Any Collection",
-    body: "Claim existing Starknet collections.",
+    body: "Claim existing collections.",
     border: "border-orange-500/20",
     bg: "bg-orange-500/5",
   },
@@ -147,7 +147,7 @@ export default function CreatePage() {
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-lg">
-            Unique monetization services — global, and self-custodied on Starknet.
+            Unique monetization services — global, and self-custodied.
           </p>
         </div>
 
