@@ -41,6 +41,7 @@ test("the proxy allows exactly these routes", () => {
       "^orders\\/user\\/[^/]+$",
       "^pop\\/[^/]+\\/claim-info$",
       "^prices$",
+      "^private-subscriptions\\/[^/]+(\\/payment)?$",
       "^remix-offers$",
       "^remix-offers\\/[^/]+$",
       "^rewards$",
@@ -74,6 +75,7 @@ test("the proxy allows exactly these routes", () => {
       "^collections\\/(register|sync-tx)$",
       "^intents\\/[a-z-]+$",
       "^metadata\\/(upload|upload-file|upload-directory)$",
+      "^private-subscriptions(\\/[^/]+\\/(open|passes))?$",
       "^remix-offers(\\/(auto|self\\/confirm|[^/]+\\/(confirm|reject|extend)))?$",
       "^rpc$",
       "^swap\\/quote$",
@@ -84,7 +86,8 @@ test("the proxy allows exactly these routes", () => {
       "^coins\\/[^/]+$",
       "^collections\\/[^/]+\\/profile$",
       "^creators\\/[^/]+\\/profile$",
-      "^intents\\/[^/]+\\/(confirm|signature)$"
+      "^intents\\/[^/]+\\/(confirm|signature)$",
+      "^private-subscriptions\\/[^/]+$"
     ]
   });
 });
