@@ -33,6 +33,7 @@ Ready (Argent), Braavos, Cartridge Controller, MetaMask, Keplr, Fordefi and Xver
 - **POP Protocol:** Issue soulbound certificates as lasting proof of participation and achievement.
 - **IP Tickets:** Create event tickets with verifiable ownership and validity, which holders can resell.
 - **IP Club:** Create memberships that give your community access to the benefits you offer.
+- **Private Subscriptions:** Sell a subscription without the public seeing what you earn from it.
 
 **Licensing**
 - **IP Sponsorship:** Create an onchain deal where a sponsor pays an NFT's creator and receives a license.

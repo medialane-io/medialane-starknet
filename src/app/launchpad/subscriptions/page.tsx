@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
 import { SubscriptionsContent } from "./subscriptions-content";
-import { NOT_IN_SEARCH } from "@/lib/seo";
+import { canonical, buildSocialMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Private Subscriptions", ...NOT_IN_SEARCH };
+const title = "Private Subscriptions";
+const description = "Sell a subscription without the public seeing what you earn from it.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: canonical("/launchpad/subscriptions"),
+  ...buildSocialMetadata({ title, description }),
+};
 
 export default function SubscriptionsRoute() {
   return <SubscriptionsContent />;
